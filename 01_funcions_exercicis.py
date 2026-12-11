@@ -29,21 +29,76 @@ print(f"El nombre és parell?: {tipus}")
 # Crea una funció mitjana(numeros) que rebi una llista de números i en retorni la mitjana.
 # Fes servir un bucle for.
 
+def mitjana(numeros):
+    mitja=0
+    suma=0
+    for num in numeros:
+        suma+=num
+    mitja=suma/len(numeros)
+    return mitja
+
+mitja=mitjana([2,3,4,5])
+print(mitja)
+
 # Exercici 4: Suma amb *args
 # Crea una funció sumar_tot(*args) que retorni la suma de tots els números rebuts.
 # Prova-la amb 2, 5 i 10 arguments.
+
+def sumar_tot(*args):
+    suma=0
+    for num in args:
+        suma+=num
+    return suma
+
+print(sumar_tot(2, 3))
+print(sumar_tot(2, 3, 5, 2, 6))
+print(sumar_tot(2, 3, 5, 4, 3, 2, 1, 3, 4, 5))
 
 # Exercici 5: Taula de multiplicar
 # Crea una funció taula_multiplicar(numero, limit=10) que imprimeixi la taula de multiplicar
 # del número fins al límit indicat, fent servir range().
 
+def taula_multiplicar(numero, limit=10):
+    for num in range(numero, limit*numero+1, numero):
+        print(num)
+        
+print(taula_multiplicar(7))
+
 # Exercici 6: Informació amb **kwargs
 # Crea una funció mostrar_perfil(**kwargs) que imprimeixi cada parella clau: valor.
 # Crida-la amb les dades d'un estudiant (nom, edat, grau).
 
+def mostrar_perfil(**kwargs):
+   for clau, valor in kwargs.items():
+       print(f"{clau}:{valor}") 
+       
+print(mostrar_perfil(nom ="paula", edat="19", grau="teleco"))
+
 # Exercici 7: Reconvertir exercicis anteriors
 # Torna a l'exercici del factorial (while) i del màxim d'una llista (for)
 # i converteix-los en funcions que retornin el resultat.
+
+def factorial(num):
+    compt=1
+    acum=1
+
+    while compt<=num:
+        acum=acum*compt
+        compt=compt+1
+    
+    return acum
+
+print(factorial(7))
+
+def max_llista(numeros):
+    max=numeros[0]
+
+    for num in numeros:
+        if max<num:
+            num = max
+    return max
+
+print(max_llista([2, 3, 7, 9, 10])
 
 # Exercici 8: Comptar vocals
 # Crea una funció comptar_vocals(text) que rebi una cadena de text i retorni quantes vocals
