@@ -84,7 +84,7 @@ def factorial(num):
 
     while compt<=num:
         acum=acum*compt
-        compt=compt+1
+        compt+=1
     
     return acum
 
@@ -98,16 +98,57 @@ def max_llista(numeros):
             num = max
     return max
 
-print(max_llista([2, 3, 7, 9, 10])
+print(max_llista([2, 3, 7, 9, 10]))
 
 # Exercici 8: Comptar vocals
 # Crea una funció comptar_vocals(text) que rebi una cadena de text i retorni quantes vocals
 # (a, e, i, o, u) conté. Ha de funcionar tant amb majúscules com amb minúscules.
 
+def comptar_vocals(text):
+    compt=0
+    text = text.lower()
+    for lletra in text:
+        if lletra in 'aeiou':
+            compt+=1
+    print(f"Hi ha {compt} vocals.")
+    
+txt=input("Escriu un text: ")
+comptar_vocals(txt)
+
 # Exercici 9: Retorn múltiple (mínim i màxim)
 # Crea una funció minim_i_maxim(numeros) que rebi una llista de números i retorni tant el valor
 # mínim com el valor màxim alhora. Desempaqueta el resultat en dues variables.
 
+def minim_i_maxim(numeros):
+    max= numeros[0]
+    min=numeros[0]
+    for num in numeros[1:]:
+        if num>max:
+            max = num
+        elif num<min:
+            min=num
+        
+    return min, max
+
+
+    
+min, max = minim_i_maxim([1,2,4,5,8,2])
+print ("Máxim: {max}. Mínim: {min}")
+
+        
+
 # Exercici 10: Palíndrom
 # Crea una funció es_palindrom(text) que retorni True si una paraula es llegeix igual d'esquerra a dreta
 # que de dreta a esquerra (ignorant majúscules i minúscules), i False en cas contrari.
+
+def es_palindrom(text):
+    comparacio=text[::-1]
+    if comparacio==text:
+        p=True
+    else:
+        p=False
+    return p
+
+
+pal=es_palindrom(txt)
+print(pal)
