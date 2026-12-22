@@ -49,3 +49,25 @@ for clau, valor in estudiant.items():
 # paraules = ["sol", "lluna", "sol", "estrella", "lluna", "sol"]
 # Crea un diccionari que indiqui quantes vegades apareix cada paraula.
 
+paraules = ["sol", "lluna", "sol", "estrella", "lluna", "sol"]
+compt1=0
+compt2=0
+compt3=0
+for paraula in paraules:
+    if paraula=="sol":
+        compt1=compt1+1
+      
+for paraula in paraules:
+    if paraula=="estrella":
+        compt2=compt2+1
+    
+for paraula in paraules:
+    if paraula == "lluna":
+        compt3=compt3+1
+    
+dicc={
+    "sol": compt1,
+    "estrella": compt2,
+    "lluna": compt3,
+}
+print(dicc)
