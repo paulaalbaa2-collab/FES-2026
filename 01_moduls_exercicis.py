@@ -69,13 +69,13 @@ from sensors import mitjana
 
 dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 
-sortida1 = mitjana(dades["T1"])
-sortida2 = mitjana(dades["T2"])
-sortida3 = mitjana(dades["T3"])
-print(sortida1)
-print(sortida2)
-print(sortida3)
+sortida = {}
 
+for clau, valor in dades.items():
+    sortida[clau]=mitjana(valor)
+    
+print(sortida)
+    
 # TODO: reutilitza la funció importada per a cada sensor.
 
 # Exercici 4 - Repte opcional. Un programa reutilitzable
@@ -89,3 +89,4 @@ print(sortida3)
 # Protegeix TOTES les demostracions del fitxer amb __name__ == '__main__'.
 # En importar el fitxer no s'ha de mostrar cap sortida.
 # TODO: reorganitza les demostracions dels exercicis 1–3 dins de main().
+
