@@ -1,0 +1,18 @@
+# 📝 Exercicis sobre tuples
+
+# 1️⃣ Crea una tupla amb els noms de 5 ciutats i mostra la segona i la penúltima ciutat.
+tupla=("Rubí", "Sabadell", "Manresa", "Terrassa", "Montserrat")
+print(tupla[1])
+print(tupla[-2])
+
+# 2️⃣ Donada una tupla amb números enters, compta quantes vegades apareix el número 3 a la tupla.
+tupla2=(1, 3, 4, 5, 2, 6, 2, 3, 3)
+print(tupla2.count(3))
+
+# 3️⃣ Crea una funció que rebi una tupla amb números i retorni una tupla nova amb els números ordenats de menor a major.
+def conversio(tupla):
+    tuplanova=sorted(tupla)
+    return tuplanova
+
+tupla3=conversio((1, 7, 9, 2, 4, 0))
+print(tupla3)
