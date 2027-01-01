@@ -40,7 +40,7 @@ def valida_humitat(text):
     validat=float(text)
     if not math.isfinite:
         raise ValueError("El valor ha de ser finit.")
-    if 0>validat>100:
+    if 0>validat or validat>100:
         raise ValueError("Valor fora de rang.")
     return validat
 
@@ -68,7 +68,32 @@ for text in entrades_humitat:
 # TODO: importa Path i TemporaryDirectory i prova els dos camins.
 
 from pathlib import Path
-import math
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as carpeta:
+    ruta=Path(carpeta) / "absent.txt"
+    try:
+        with open(ruta, "r", encoding="utf-8") as fitxer:
+            contingut=fitxer.read()
+    except FileNotFoundError:
+        print("Fitxer absent.")
+    finally:
+        print("Intent acabat.")
+    
+        
+with TemporaryDirectory() as carpeta:
+    ruta=Path(carpeta) / "segona_prova.txt"
+    try:
+        with open(ruta, "w", encoding="utf-8") as fitxer:
+            fitxer.write("T1=21.5")
+    except FileNotFoundError:
+        print("Fitxer absent.")
+    else:
+        with open(ruta, "r", encoding="utf-8") as fitxer:
+            contingut=fitxer.read()
+        print(contingut)
+    finally:
+        print("Intent acabat.")
 
 # Exercici 4 - Repte opcional. Filtrar lectures de temperatura
 # Defineix filtrar_temperatures(textos) que retorni (valides, rebutjades).
@@ -82,16 +107,17 @@ textos = ["-40", "21.5", "85", "86", "avaria", "nan"]
 
 def validar_temperatura(text):
     validada=float(text)
-    if not math.isfinite:
+    if not math.isfinite(validada):
         raise ValueError("El valor ha de ser finit.")
-    if -40>validada>85:
+    if -40.0>validada or validada>85.0:
         raise ValueError("Fora de rang.")
     return validada
     
 def filtrar_temperatures(textos):
+    valides=[]
+    rebutjades=0
     for text in textos:
-        valides=[]
-        rebutjades=0
+        
         try:
             valid=validar_temperatura(text)
         except ValueError:
@@ -99,9 +125,9 @@ def filtrar_temperatures(textos):
         else:
             valides.append(valid)
         
-        return valides, rebutjades
+    return valides, rebutjades
     
 
 textos = ["-40", "21.5", "85", "86", "avaria", "nan"]
 v,r=filtrar_temperatures(textos)
-print(f"")
+print(f"{v}, {r}")
