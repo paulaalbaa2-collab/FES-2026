@@ -150,5 +150,42 @@ with TemporaryDirectory() as carpeta:
 # "Nombre de lectures: 0\nNo hi ha dades per resumir.\n"
 
 def crear_resum(ruta_origen, ruta_resum):
-    with open(ruta_origen, "r", encoding="utf-8"):
+    temp=[]
+    mitj=0
+    with open(ruta_origen, "r", encoding="utf-8") as fitxer:
+        for linia in fitxer:
+            if linia.strip():
+                temp.append(float(linia))
+    
+                
+    if not temp:
+        return 0, None, None, None
+    else:        
+    
+        minim=min(temp)
+        maxim=max(temp)
+        compt=len(temp)
+            
+        for temperatura in temp:
+            mitj+=temperatura
+        mitj=round(mitj/compt,1)
+
+        with open(ruta_resum, "w", encoding="utf-8") as fitxer:
+            fitxer.write(str(temp))
         
+        return compt, minim, maxim, mitj
+        
+with TemporaryDirectory() as carpeta:
+    ruta_o=Path(carpeta) / "origen.txt"
+    ruta_r=Path(carpeta) / "resum.txt"
+    with open(ruta_o, "w", encoding="utf-8") as fitxer:
+        fitxer.write("18.5\n25.7\n27.3\n20.5\n")
+        
+    c, min, max, mitj=crear_resum(ruta_o, ruta_r)
+    if not c:
+        print(f"Nombre de lectures: {c}\nNo hi ha dades per resumir.\n")
+    else:
+        print(f"Nombre de lectures: {c}\nMínima: {min} °C\nMàxima: {max} °C\nMitjana: {mitj} °C\n")
+    
+            
+                    
